@@ -44,7 +44,7 @@ private suspend fun section(title: String, block: suspend () -> Unit) {
     println("[$title]")
     try {
         block()
-    } catch (e: ChzzkException.Unauthorized) {
+    } catch (_: ChzzkException.Unauthorized) {
         println("  권한이 없어요. 개발자 센터에서 API Scope를 확인하세요.")
     }
 }

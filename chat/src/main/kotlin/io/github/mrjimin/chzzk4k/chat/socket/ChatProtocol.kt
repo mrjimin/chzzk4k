@@ -255,7 +255,7 @@ internal object ChatProtocol {
         if (isNullOrBlank() || this == "null") return null
         return try {
             ChzzkJson.decodeFromString<T>(this)
-        } catch (e: IllegalArgumentException) {
+        } catch (_: IllegalArgumentException) {
             null
         }
     }

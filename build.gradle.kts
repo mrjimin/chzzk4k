@@ -6,7 +6,7 @@ plugins {
     alias(libs.plugins.mavenPublish) apply false
 }
 
-version = "0.1.0-SNAPSHOT"
+version = "0.1.0"
 
 subprojects {
     pluginManager.apply("org.jetbrains.kotlin.jvm")

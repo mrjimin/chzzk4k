@@ -25,6 +25,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.decodeFromJsonElement
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * 공식 세션 소켓 연결. [events]를 먼저 collect한 뒤 [connect], 필요한 이벤트는 [subscribe]
@@ -151,7 +152,7 @@ class SessionSocket internal constructor(
                 _events.emit(SessionEvent.Closed(sessionEnd?.reason, willReconnect))
                 if (!willReconnect) return
 
-                delay(backoffMillis)
+                delay(backoffMillis.milliseconds)
                 backoffMillis = (backoffMillis * 2).coerceAtMost(MAX_BACKOFF_MS)
                 isReconnect = true
             }
@@ -272,7 +273,7 @@ class SessionSocket internal constructor(
     /** 핑 간격마다 핑, 퐁이 한도 넘게 없으면 연결 종료 */
     private suspend fun DefaultClientWebSocketSession.heartbeat(open: Packet.Open, lastPongAt: AtomicLong) {
         while (true) {
-            delay(open.pingIntervalMillis)
+            delay(open.pingIntervalMillis.milliseconds)
             if (System.currentTimeMillis() - lastPongAt.get() > open.pingIntervalMillis + open.pingTimeoutMillis) {
                 close(CloseReason(CloseReason.Codes.GOING_AWAY, "Ping timeout"))
                 return

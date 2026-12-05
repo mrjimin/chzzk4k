@@ -23,7 +23,7 @@ class ChzzkHttpTest {
 
     @Test
     fun `봉투의 content를 꺼내고 인증 헤더를 붙인다`() = runTest {
-        var seenHeaders: io.ktor.http.Headers? = null
+        var seenHeaders: Headers? = null
         val engine = MockEngine { request ->
             seenHeaders = request.headers
             respond("""{"code":200,"message":null,"content":{"hello":"world"}}""", HttpStatusCode.OK, JSON)

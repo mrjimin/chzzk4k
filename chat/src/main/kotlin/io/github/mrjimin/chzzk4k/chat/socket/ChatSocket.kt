@@ -19,6 +19,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.abs
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * 한 채널의 채팅 연결. [events]를 먼저 collect한 뒤 [connect]
@@ -149,7 +150,7 @@ class ChatSocket internal constructor(
                 _events.emit(ChatEvent.Closed(sessionEnd?.code, sessionEnd?.reason, willReconnect))
                 if (!willReconnect) return
 
-                delay(backoffMillis)
+                delay(backoffMillis.milliseconds)
                 backoffMillis = (backoffMillis * 2).coerceAtMost(MAX_BACKOFF_MS)
                 isReconnect = true
             }
@@ -226,7 +227,7 @@ class ChatSocket internal constructor(
     /** 마지막 핑 후 [PING_INTERVAL_MS] 또는 마지막 채팅 후 [IDLE_PING_MS]가 지나면 핑 */
     private suspend fun DefaultClientWebSocketSession.keepAlive(lastPingAt: AtomicLong, lastActivityAt: AtomicLong) {
         while (true) {
-            delay(KEEP_ALIVE_CHECK_INTERVAL_MS)
+            delay(KEEP_ALIVE_CHECK_INTERVAL_MS.milliseconds)
             val now = System.currentTimeMillis()
             if (now - lastPingAt.get() >= PING_INTERVAL_MS || now - lastActivityAt.get() >= IDLE_PING_MS) {
                 send(Frame.Text(ChatProtocol.pingFrame()))
