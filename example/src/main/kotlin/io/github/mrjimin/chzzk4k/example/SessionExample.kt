@@ -3,11 +3,7 @@ package io.github.mrjimin.chzzk4k.example
 import io.github.mrjimin.chzzk4k.session.SessionEventType
 import io.github.mrjimin.chzzk4k.session.socket.SessionEvent
 import io.github.mrjimin.chzzk4k.session.socket.sessionSocket
-import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.*
 
 /** 공식 세션으로 내 방송 채팅·후원·구독 수신. API 키와 토큰 환경 변수 필요. `./gradlew :example:runSession` */
 fun main(): Unit = runBlocking {

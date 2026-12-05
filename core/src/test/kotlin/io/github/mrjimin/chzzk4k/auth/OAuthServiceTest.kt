@@ -2,26 +2,19 @@ package io.github.mrjimin.chzzk4k.auth
 
 import io.github.mrjimin.chzzk4k.Chzzk
 import io.github.mrjimin.chzzk4k.ChzzkException
-import io.ktor.client.HttpClient
-import io.ktor.client.engine.mock.MockEngine
-import io.ktor.client.engine.mock.respond
-import io.ktor.http.HttpHeaders
-import io.ktor.http.HttpStatusCode
-import io.ktor.http.content.TextContent
-import io.ktor.http.headersOf
+import io.ktor.client.*
+import io.ktor.client.engine.mock.*
+import io.ktor.http.*
+import io.ktor.http.content.*
 import kotlinx.coroutines.runBlocking
 import java.net.ServerSocket
 import java.net.URI
-import java.net.http.HttpClient as JdkHttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 import kotlin.concurrent.thread
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.test.assertNull
-import kotlin.test.assertTrue
+import kotlin.test.*
 import kotlin.time.Duration.Companion.milliseconds
+import java.net.http.HttpClient as JdkHttpClient
 
 private val JSON = headersOf(HttpHeaders.ContentType, "application/json")
 

@@ -1,7 +1,7 @@
 package io.github.mrjimin.chzzk4k.async
 
 import io.github.mrjimin.chzzk4k.Chzzk
-import io.ktor.client.HttpClient
+import io.ktor.client.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

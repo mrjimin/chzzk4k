@@ -1,6 +1,6 @@
 package io.github.mrjimin.chzzk4k.internal
 
-import io.ktor.http.encodeURLParameter
+import io.ktor.http.*
 
 /** 치지직 API 기본 주소 */
 @InternalChzzkApi

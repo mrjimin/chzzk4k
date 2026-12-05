@@ -5,7 +5,7 @@ import com.sun.net.httpserver.HttpServer
 import io.github.mrjimin.chzzk4k.ChzzkException
 import io.github.mrjimin.chzzk4k.internal.ChzzkHttp
 import io.github.mrjimin.chzzk4k.internal.ChzzkUrls
-import io.ktor.http.encodeURLParameter
+import io.ktor.http.*
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout

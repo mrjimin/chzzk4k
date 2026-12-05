@@ -4,11 +4,7 @@ import io.github.mrjimin.chzzk4k.chat.socket.ChatProtocol.ServerFrame
 import io.github.mrjimin.chzzk4k.internal.ChzzkJson
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertIs
-import kotlin.test.assertTrue
+import kotlin.test.*
 
 class ChatProtocolTest {
 

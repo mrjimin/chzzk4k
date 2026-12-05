@@ -3,11 +3,7 @@ package io.github.mrjimin.chzzk4k.example
 import io.github.mrjimin.chzzk4k.chat.socket.ChatEvent
 import io.github.mrjimin.chzzk4k.chat.socket.ChatMessage
 import io.github.mrjimin.chzzk4k.chat.socket.chatSocket
-import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.*
 
 /** 실시간 채팅 출력. 로그인하면 입력한 줄을 채팅으로 전송. `./gradlew :example:runChat --args="<채널 ID>"` */
 fun main(args: Array<String>): Unit = runBlocking {

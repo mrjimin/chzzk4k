@@ -1,16 +1,8 @@
 package io.github.mrjimin.chzzk4k.session.socket
 
 import io.github.mrjimin.chzzk4k.internal.ChzzkJson
-import io.ktor.http.URLBuilder
-import io.ktor.http.URLProtocol
-import io.ktor.http.encodedPath
-import io.ktor.http.isSecure
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.longOrNull
+import io.ktor.http.*
+import kotlinx.serialization.json.*
 
 /** Socket.IO v2 (Engine.IO 3) WebSocket 패킷 생성과 해석. 치지직 세션 서버용 */
 internal object SocketIoProtocol {
