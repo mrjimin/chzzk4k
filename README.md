@@ -11,8 +11,8 @@
 <p align="center">
   <a href="https://central.sonatype.com/artifact/io.github.mrjimin/chzzk4k-core"><img src="https://img.shields.io/maven-central/v/io.github.mrjimin/chzzk4k-core?label=Maven%20Central&color=00E08E" alt="Maven Central"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-00E08E" alt="License"></a>
-  <img src="https://img.shields.io/badge/Kotlin-2.4.20-1A1C1F?logo=kotlin&logoColor=white" alt="Kotlin">
-  <img src="https://img.shields.io/badge/JDK-25-1A1C1F?logo=openjdk&logoColor=white" alt="JDK">
+  <img src="https://img.shields.io/badge/Kotlin-2.5.0-1A1C1F?logo=kotlin&logoColor=white&color=00E08E" alt="Kotlin">
+  <img src="https://img.shields.io/badge/JDK-25-1A1C1F?logo=openjdk&logoColor=white&color=00E08E" alt="JDK">
 </p>
 
 <br>
