@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.mavenPublish)
+    id("dokka-convention")
 }
 
 dependencies {

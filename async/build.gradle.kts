@@ -1,8 +1,10 @@
 plugins {
     alias(libs.plugins.mavenPublish)
+    id("dokka-convention")
 }
 
 dependencies {
+
     api(project(":core"))
 
     testImplementation(ktorLibs.client.mock)

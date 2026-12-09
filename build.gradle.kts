@@ -6,7 +6,7 @@ plugins {
     alias(libs.plugins.mavenPublish) apply false
 }
 
-version = "0.1.0"
+version = "0.1.1"
 
 subprojects {
     pluginManager.apply("org.jetbrains.kotlin.jvm")
@@ -24,10 +24,15 @@ subprojects {
         "testImplementation"(kotlin("test"))
     }
 
-    extensions.configure<KotlinJvmProjectExtension> {
-        jvmToolchain(25)
-        if (name != "example") {
-            compilerOptions.optIn.add("io.github.mrjimin.chzzk4k.internal.InternalChzzkApi")
+    pluginManager.withPlugin("org.jetbrains.kotlin.jvm") {
+        extensions.configure<KotlinJvmProjectExtension> {
+            jvmToolchain(25)
+
+            if (name != "example") {
+                compilerOptions.optIn.add(
+                    "io.github.mrjimin.chzzk4k.internal.InternalChzzkApi"
+                )
+            }
         }
     }
 
@@ -39,4 +44,3 @@ subprojects {
         useJUnitPlatform()
     }
 }
-
