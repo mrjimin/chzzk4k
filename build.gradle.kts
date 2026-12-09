@@ -1,6 +1,8 @@
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
+import java.time.Year
 
 plugins {
+    id("org.jetbrains.dokka")
     alias(libs.plugins.mavenPublish) apply false
 }
 
@@ -40,5 +42,20 @@ subprojects {
 
     tasks.withType<Test>().configureEach {
         useJUnitPlatform()
+    }
+}
+
+dependencies {
+    dokka(project(":core"))
+    dokka(project(":chat"))
+    dokka(project(":session"))
+    dokka(project(":async"))
+}
+
+dokka {
+    moduleName.set("chzzk4k")
+    pluginsConfiguration.html {
+        footerMessage.set("(c) ${Year.now()} mrjimin")
+        customAssets.from(file("docs/logo.svg"))
     }
 }
