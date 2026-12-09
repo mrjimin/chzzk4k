@@ -1,8 +1,7 @@
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
-import java.time.Year
 
 plugins {
-    id("org.jetbrains.dokka")
+    id("dokka-convention")
     alias(libs.plugins.mavenPublish) apply false
 }
 
@@ -24,15 +23,13 @@ subprojects {
         "testImplementation"(kotlin("test"))
     }
 
-    pluginManager.withPlugin("org.jetbrains.kotlin.jvm") {
-        extensions.configure<KotlinJvmProjectExtension> {
-            jvmToolchain(25)
+    val isExample = name == "example"
 
-            if (name != "example") {
-                compilerOptions.optIn.add(
-                    "io.github.mrjimin.chzzk4k.internal.InternalChzzkApi"
-                )
-            }
+    extensions.configure<KotlinJvmProjectExtension> {
+        jvmToolchain(25)
+
+        if (!isExample) {
+            compilerOptions.optIn.add("io.github.mrjimin.chzzk4k.internal.InternalChzzkApi")
         }
     }
 
@@ -46,16 +43,7 @@ subprojects {
 }
 
 dependencies {
-    dokka(project(":core"))
-    dokka(project(":chat"))
-    dokka(project(":session"))
-    dokka(project(":async"))
-}
-
-dokka {
-    moduleName.set("chzzk4k")
-    pluginsConfiguration.html {
-        footerMessage.set("(c) ${Year.now()} mrjimin")
-        customAssets.from(file("docs/logo.svg"))
-    }
+    subprojects
+        .filter { it.name != "example" }
+        .forEach { dokka(project(it.path)) }
 }

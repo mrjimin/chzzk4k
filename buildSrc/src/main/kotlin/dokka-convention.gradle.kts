@@ -5,16 +5,14 @@ plugins {
 }
 
 dokka {
-    dokkaPublications.html {
-        moduleName.set(project.name)
-        moduleVersion.set(project.version.toString())
+    moduleName.set(project.name)
+    moduleVersion.set(provider { project.version.toString() })
 
-        pluginsConfiguration.html {
-            footerMessage.set("(c) ${Year.now()} mrjimin")
-            customAssets.from(
-                rootProject.file("docs/logo.svg")
-            )
-        }
+    pluginsConfiguration.html {
+        footerMessage.set("(c) ${Year.now()} mrjimin")
 
+        rootProject.file("docs/logo-icon.svg")
+            .takeIf { it.exists() }
+            ?.let { customAssets.from(it) }
     }
 }
