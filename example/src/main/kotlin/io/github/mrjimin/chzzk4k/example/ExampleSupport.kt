@@ -20,6 +20,7 @@ fun chzzkFromEnvironment(): Chzzk = Chzzk {
     val clientId = envOrNull(CLIENT_ID_ENV)
     val clientSecret = envOrNull(CLIENT_SECRET_ENV)
     if (clientId != null && clientSecret != null) apiKey(clientId, clientSecret)
+    debug = true
 
     envOrNull(ACCESS_TOKEN_ENV)?.let { accessToken -> oauth(accessToken, envOrNull(REFRESH_TOKEN_ENV)) }
 }

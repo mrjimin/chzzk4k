@@ -10,3 +10,7 @@ publish.properties
 .env
 .env.*
 !.env.example
+
+docs/node_modules/
+docs/build/
+docs/.docusaurus/

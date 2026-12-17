@@ -74,9 +74,9 @@ class ChzzkAsync(val chzzk: Chzzk) : AutoCloseable {
         /** 설정대로 만든 [ChzzkAsync] */
         fun build(): ChzzkAsync = ChzzkAsync(
             Chzzk {
-                this@Builder.apiKey?.let { (id, secret) -> apiKey(id, secret) }
-                this@Builder.cookies?.let { (aut, ses) -> cookies(aut, ses) }
-                oauthTokens?.let { (access, refresh) -> oauth(access, refresh) }
+                this@Builder.apiKey?.let { [id, secret] -> apiKey(id, secret) }
+                this@Builder.cookies?.let { [aut, ses] -> cookies(aut, ses) }
+                oauthTokens?.let { [access, refresh] -> oauth(access, refresh) }
                 debug = this@Builder.debug
                 httpClient = this@Builder.httpClient
             },
