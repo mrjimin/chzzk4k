@@ -272,7 +272,7 @@ div[class*='codeBlockTitle'] {
   border-bottom: 1px solid var(--line);
   background: var(--bg);
   color: var(--muted);
-  font-family: var(--ifm-font-family-monospace);
+  font-family: var(--ifm-font-family-monospace), serif;
   font-size: 0.78rem;
 }
 
