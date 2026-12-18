@@ -11,7 +11,7 @@ dokka {
     pluginsConfiguration.html {
         footerMessage.set("(c) ${Year.now()} mrjimin")
 
-        rootProject.file("docs/logo-icon.svg")
+        rootProject.file("docs/static/img/logo-icon.svg")
             .takeIf { it.exists() }
             ?.let { customAssets.from(it) }
     }
