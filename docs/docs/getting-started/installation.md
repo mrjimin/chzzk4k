@@ -16,12 +16,12 @@ chzzk4k는 JVM 전용 라이브러리이며 Maven Central에서 받을 수 있�
 
 ```kotlin title="build.gradle.kts"
 dependencies {
-    implementation("io.github.mrjimin:chzzk4k-core:0.1.0")
+    implementation("io.github.mrjimin:chzzk4k-core:{version}")
 
     // 필요한 경우에만 추가합니다.
-    implementation("io.github.mrjimin:chzzk4k-chat:0.1.0")
-    implementation("io.github.mrjimin:chzzk4k-session:0.1.0")
-    implementation("io.github.mrjimin:chzzk4k-async:0.1.0")
+    implementation("io.github.mrjimin:chzzk4k-chat:{version}")
+    implementation("io.github.mrjimin:chzzk4k-session:{version}")
+    implementation("io.github.mrjimin:chzzk4k-async:{version}")
 }
 ```
 

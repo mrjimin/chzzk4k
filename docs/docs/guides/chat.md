@@ -10,7 +10,7 @@ description: ChatSocket으로 실시간 채팅을 받고 보내는 방법을 설
 
 ```kotlin
 dependencies {
-    implementation("io.github.mrjimin:chzzk4k-chat:0.1.0")
+    implementation("io.github.mrjimin:chzzk4k-chat:{version}")
 }
 ```
 

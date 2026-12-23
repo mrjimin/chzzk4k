@@ -33,7 +33,7 @@ chzzk4k는 치지직 API를 Kotlin에서 간편하게 사용할 수 있도록 �
 
 ```kotlin
 dependencies {
-    implementation("io.github.mrjimin:chzzk4k-core:0.1.0")
+    implementation("io.github.mrjimin:chzzk4k-core:{version}")
 }
 ```
 

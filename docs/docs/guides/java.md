@@ -10,7 +10,7 @@ Kotlin의 `suspend` 함수는 Java에서 다루기 불편합니다. `async` 모�
 
 ```kotlin
 dependencies {
-    implementation("io.github.mrjimin:chzzk4k-async:0.1.0")
+    implementation("io.github.mrjimin:chzzk4k-async:{version}")
 }
 ```
 

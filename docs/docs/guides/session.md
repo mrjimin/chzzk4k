@@ -10,7 +10,7 @@ description: 공식 세션으로 채팅, 후원, 구독 이벤트를 구독하�
 
 ```kotlin
 dependencies {
-    implementation("io.github.mrjimin:chzzk4k-session:0.1.0")
+    implementation("io.github.mrjimin:chzzk4k-session:{version}")
 }
 ```
 
